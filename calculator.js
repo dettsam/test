@@ -19,6 +19,41 @@ const TERM_LABELS = {
   72:'6 yr', 84:'7 yr', 120:'10 yr', 180:'15 yr', 360:'30 yr'
 };
 
+const LOAN_NAMES = {
+  'auto-new':    'New Auto Loan',
+  'auto-used':   'Used Auto Loan',
+  'motorcycle':  'Motorcycle Loan',
+  'rv':          'RV / Boat Loan',
+  'personal':    'Personal Loan',
+  'mortgage-30': '30-Year Mortgage',
+  'mortgage-15': '15-Year Mortgage',
+  'heloc':       'Home Equity Line of Credit',
+};
+
+// Anchor the rate sheet link to the relevant section on fideliscu.org/rates
+const RATE_ANCHORS = {
+  'auto-new':    '#vehicle-loans',
+  'auto-used':   '#vehicle-loans',
+  'motorcycle':  '#vehicle-loans',
+  'rv':          '#vehicle-loans',
+  'personal':    '#personal-loans',
+  'mortgage-30': '#mortgage',
+  'mortgage-15': '#mortgage',
+  'heloc':       '#home-equity',
+};
+
+// Direct links to Fidelis's online application pages
+const APPLY_URLS = {
+  'auto-new':    'https://www.fideliscu.org/Apply/Vehicle-Loan',
+  'auto-used':   'https://www.fideliscu.org/Apply/Vehicle-Loan',
+  'motorcycle':  'https://www.fideliscu.org/Apply/Vehicle-Loan',
+  'rv':          'https://www.fideliscu.org/Apply/Vehicle-Loan',
+  'personal':    'https://www.fideliscu.org/Apply/Personal-Loan',
+  'mortgage-30': 'https://www.fideliscu.org/Apply/First-Mortgage',
+  'mortgage-15': 'https://www.fideliscu.org/Apply/First-Mortgage',
+  'heloc':       'https://www.fideliscu.org/Apply/HELOC',
+};
+
 // ─── State ───────────────────────────────────────────────────────────────────
 let state = {
   loanType:    'auto-new',
@@ -260,6 +295,7 @@ function animateValue(el, from, to, duration = 500) {
 
 // ─── Main update ─────────────────────────────────────────────────────────────
 let lastMonthly = 0;
+update._last = {};
 
 function update() {
   const cfg       = LOANS[state.loanType];
@@ -301,9 +337,13 @@ function update() {
   // Ring
   updateRing(principal, totalInterest, down + trade);
 
-  // Rate badge
-  $('rateDisplay').textContent    = fmtPct(rate);
-  $('rateTypeDisplay').textContent= cfg.type + ' Rate';
+  // Rate badge + rate sheet link
+  $('rateDisplay').textContent     = fmtPct(rate);
+  $('rateTypeDisplay').textContent = cfg.type + ' Rate';
+  $('rateSheetLink').href          = 'https://www.fideliscu.org/rates' + (RATE_ANCHORS[state.loanType] || '');
+
+  // Store for modal
+  update._last = { principal, down, trade, rate, months, monthly, totalInterest, totalPaid: totalPaid + down + trade };
 
   // Chart
   requestAnimationFrame(() => drawChart(schedule));
@@ -464,6 +504,61 @@ window.addEventListener('resize', () => {
   clearTimeout(resizeTimer);
   resizeTimer = setTimeout(update, 150);
 });
+
+// ─── Modal ────────────────────────────────────────────────────────────────────
+function openModal() {
+  const last = update._last || {};
+  const cfg  = LOANS[state.loanType];
+
+  // Populate visible summary
+  $('modalLoanType').textContent     = LOAN_NAMES[state.loanType] || 'Loan';
+  $('mType').textContent             = LOAN_NAMES[state.loanType];
+  $('mLoanAmount').textContent       = last.principal  != null ? fmt(last.principal)      : '—';
+  $('mDown').textContent             = last.down       != null ? fmt(last.down)           : '—';
+  $('mTrade').textContent            = last.trade      != null ? fmt(last.trade)          : '—';
+  $('mRate').textContent             = last.rate       != null ? fmtPct(last.rate)        : '—';
+  $('mTerm').textContent             = last.months     != null ? (TERM_LABELS[last.months] || last.months + ' mo') : '—';
+  $('mMonthly').textContent          = last.monthly    != null ? fmt(last.monthly)        : '—';
+  $('mTotalInterest').textContent    = last.totalInterest != null ? fmt(last.totalInterest) : '—';
+  $('mTotalCost').textContent        = last.totalPaid  != null ? fmt(last.totalPaid)      : '—';
+
+  // Show/hide down & trade rows
+  $('mDownRow').style.display  = cfg.showDown  ? '' : 'none';
+  $('mTradeRow').style.display = cfg.showTrade ? '' : 'none';
+
+  // Populate hidden fields (carried as URL params to application page)
+  $('hLoanType').value   = LOAN_NAMES[state.loanType];
+  $('hLoanAmount').value = last.principal  != null ? fmt(last.principal)  : '';
+  $('hDown').value       = last.down       != null ? fmt(last.down)       : '';
+  $('hRate').value       = last.rate       != null ? fmtPct(last.rate)    : '';
+  $('hTerm').value       = last.months     != null ? (TERM_LABELS[last.months] || last.months + ' mo') : '';
+  $('hMonthly').value    = last.monthly    != null ? fmt(last.monthly)    : '';
+
+  // Set apply link with URL params so Fidelis can see the referred data
+  const params = new URLSearchParams({
+    loan_type:   LOAN_NAMES[state.loanType],
+    amount:      last.principal  != null ? Math.round(last.principal)  : '',
+    down:        last.down       != null ? Math.round(last.down)       : '',
+    rate:        last.rate       != null ? last.rate.toFixed(3)        : '',
+    term_months: last.months || '',
+    monthly_est: last.monthly   != null ? last.monthly.toFixed(2)     : '',
+    source:      'loan-calculator',
+  });
+  $('modalApplyLink').href = (APPLY_URLS[state.loanType] || 'https://www.fideliscu.org') + '?' + params.toString();
+
+  $('modalOverlay').style.display = 'flex';
+  document.body.style.overflow    = 'hidden';
+}
+
+function closeModal() {
+  $('modalOverlay').style.display = 'none';
+  document.body.style.overflow    = '';
+}
+
+$('applyBtn').addEventListener('click', openModal);
+$('modalClose').addEventListener('click', closeModal);
+$('modalOverlay').addEventListener('click', e => { if (e.target === $('modalOverlay')) closeModal(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
 
 // ─── Init ─────────────────────────────────────────────────────────────────────
 applyLoanType();

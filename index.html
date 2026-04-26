@@ -56,7 +56,11 @@
       </button>
       <button class="type-tab" data-type="mortgage-30">
         <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
-        <span>Mortgage</span>
+        <span>30-Yr Mtg</span>
+      </button>
+      <button class="type-tab" data-type="mortgage-15">
+        <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+        <span>15-Yr Mtg</span>
       </button>
       <button class="type-tab" data-type="heloc">
         <svg viewBox="0 0 24 24"><path d="M12 3L4 9v12h16V9l-8-6zm0 2.5L18 10v9H6v-9l6-4.5z"/><path d="M9 13h6v6H9z"/></svg>
@@ -75,8 +79,9 @@
         <div class="rate-hero">
           <div class="rate-hero-left">
             <div class="rate-hero-label">Current Fidelis Rate</div>
-            <div class="rate-hero-value"><span id="rateDisplay">5.49</span>% APR</div>
+            <div class="rate-hero-value"><span id="rateDisplay">5.49%</span> APR</div>
             <div class="rate-hero-sub" id="rateTypeDisplay">Fixed Rate</div>
+            <a class="rate-sheet-link" id="rateSheetLink" href="https://www.fideliscu.org/rates" target="_blank" rel="noopener">Verify on Rate Sheet ↗</a>
           </div>
           <div class="rate-override">
             <label>Use a different rate?</label>
@@ -205,6 +210,10 @@
                 <div class="legend-val" id="legendDown">—</div>
               </div>
             </div>
+            <button class="apply-btn" id="applyBtn">
+              Apply for This Loan
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </button>
           </div>
         </div>
 
@@ -285,6 +294,76 @@
   <footer>
     <p>Estimates only — not a loan commitment. Verify current rates and terms at <strong>fideliscu.org</strong> or <strong>(303) 424-5037</strong> before applying.</p>
   </footer>
+
+  <!-- APPLY MODAL -->
+  <div class="modal-overlay" id="modalOverlay" aria-modal="true" role="dialog" style="display:none;">
+    <div class="modal">
+      <button class="modal-close" id="modalClose" aria-label="Close">✕</button>
+
+      <div class="modal-header">
+        <div class="modal-header-icon">
+          <svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </div>
+        <div>
+          <h2>Apply for Your <span id="modalLoanType">Loan</span></h2>
+          <p>Your details are pre-filled below. Continue to Fidelis to complete the application.</p>
+        </div>
+      </div>
+
+      <!-- Loan summary (visible, pre-filled) -->
+      <div class="modal-summary">
+        <h3>Loan Summary</h3>
+        <div class="modal-summary-grid">
+          <div class="modal-row"><span>Loan Type</span><strong id="mType">—</strong></div>
+          <div class="modal-row"><span>Loan Amount</span><strong id="mLoanAmount">—</strong></div>
+          <div class="modal-row" id="mDownRow"><span>Down Payment</span><strong id="mDown">—</strong></div>
+          <div class="modal-row" id="mTradeRow"><span>Trade-In</span><strong id="mTrade">—</strong></div>
+          <div class="modal-row"><span>Interest Rate (APR)</span><strong id="mRate">—</strong></div>
+          <div class="modal-row"><span>Loan Term</span><strong id="mTerm">—</strong></div>
+          <div class="modal-row modal-highlight"><span>Est. Monthly Payment</span><strong id="mMonthly">—</strong></div>
+          <div class="modal-row"><span>Total Interest</span><strong id="mTotalInterest">—</strong></div>
+          <div class="modal-row"><span>Total Cost</span><strong id="mTotalCost">—</strong></div>
+        </div>
+      </div>
+
+      <!-- Contact info -->
+      <div class="modal-form">
+        <h3>Your Contact Info <span class="optional-tag">optional — for your own reference</span></h3>
+        <div class="mform-row">
+          <label>Full Name</label>
+          <input type="text" id="mName" placeholder="Jane Smith" autocomplete="name" />
+        </div>
+        <div class="mform-row two-up">
+          <div>
+            <label>Email</label>
+            <input type="email" id="mEmail" placeholder="jane@email.com" autocomplete="email" />
+          </div>
+          <div>
+            <label>Phone</label>
+            <input type="tel" id="mPhone" placeholder="(303) 555-1234" autocomplete="tel" />
+          </div>
+        </div>
+        <div class="mform-row">
+          <label>Notes</label>
+          <textarea id="mNotes" rows="2" placeholder="Any questions or additional details for Fidelis..."></textarea>
+        </div>
+      </div>
+
+      <!-- Hidden data fields carried to the application -->
+      <input type="hidden" id="hLoanType" />
+      <input type="hidden" id="hLoanAmount" />
+      <input type="hidden" id="hDown" />
+      <input type="hidden" id="hRate" />
+      <input type="hidden" id="hTerm" />
+      <input type="hidden" id="hMonthly" />
+
+      <a class="modal-apply-btn" id="modalApplyLink" href="https://www.fideliscu.org" target="_blank" rel="noopener">
+        Continue to Fidelis Application
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+      <p class="modal-note">This summary stays open so you can reference your numbers while completing the Fidelis application form.</p>
+    </div>
+  </div>
 
   <script src="calculator.js"></script>
 </body>
