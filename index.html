@@ -3,236 +3,287 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Fidelis Catholic Credit Union – Loan Calculator</title>
+  <title>Loan Calculator – Fidelis Catholic Credit Union</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+
+  <!-- HEADER -->
   <header>
     <div class="header-inner">
-      <div class="logo-block">
-        <div class="logo-cross">✝</div>
-        <div>
-          <div class="logo-title">Fidelis Catholic Credit Union</div>
-          <div class="logo-sub">Loan Calculator</div>
+      <div class="logo">
+        <svg class="logo-svg" viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="26" cy="26" r="25" fill="#ffffff" fill-opacity="0.12" stroke="#ffffff" stroke-opacity="0.3" stroke-width="1.5"/>
+          <path d="M26 10 C26 10 14 18 14 28 C14 35.7 19.4 42 26 44 C32.6 42 38 35.7 38 28 C38 18 26 10 26 10Z" fill="#52C27A" fill-opacity="0.85"/>
+          <rect x="24" y="17" width="4" height="16" rx="2" fill="white"/>
+          <rect x="19" y="22" width="14" height="4" rx="2" fill="white"/>
+        </svg>
+        <div class="logo-text">
+          <span class="logo-name">Fidelis</span>
+          <span class="logo-sub">Catholic Credit Union</span>
         </div>
       </div>
-      <p class="rate-notice">Rates as published on fideliscu.org · Updated April 2026</p>
+      <div class="header-right">
+        <span class="header-badge">Loan Calculator</span>
+      </div>
     </div>
   </header>
 
+  <!-- LOAN TYPE TABS -->
+  <div class="type-bar">
+    <div class="type-bar-inner">
+      <button class="type-tab active" data-type="auto-new">
+        <svg viewBox="0 0 24 24"><path d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM6.85 7h10.29l1.08 3.11H5.77L6.85 7zM19 17H5v-5h14v5z"/><circle cx="7.5" cy="14.5" r="1.5"/><circle cx="16.5" cy="14.5" r="1.5"/></svg>
+        <span>New Auto</span>
+      </button>
+      <button class="type-tab" data-type="auto-used">
+        <svg viewBox="0 0 24 24"><path d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM6.85 7h10.29l1.08 3.11H5.77L6.85 7zM19 17H5v-5h14v5z"/><circle cx="7.5" cy="14.5" r="1.5"/><circle cx="16.5" cy="14.5" r="1.5"/></svg>
+        <span>Used Auto</span>
+      </button>
+      <button class="type-tab" data-type="motorcycle">
+        <svg viewBox="0 0 24 24"><path d="M19 8l-1.5-4.5H14V5h2.7l1 3H13l-2-3H7v2H5.5L3 12H2v2h1c0 1.66 1.34 3 3 3s3-1.34 3-3h8c0 1.66 1.34 3 3 3s3-1.34 3-3h1v-2h-1.9L19 8zM6 15.5c-.83 0-1.5-.67-1.5-1.5S5.17 12.5 6 12.5s1.5.67 1.5 1.5S6.83 15.5 6 15.5zm12 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>
+        <span>Motorcycle</span>
+      </button>
+      <button class="type-tab" data-type="rv">
+        <svg viewBox="0 0 24 24"><path d="M20 8H4L2 12v4h1.5c0 1.38 1.12 2.5 2.5 2.5S8.5 17.38 8.5 16H16c0 1.38 1.12 2.5 2.5 2.5S21 17.38 21 16h1v-4l-2-4zM6 17.5c-.83 0-1.5-.67-1.5-1.5S5.17 14.5 6 14.5s1.5.67 1.5 1.5S6.83 17.5 6 17.5zm12 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM4.5 12l1-2h13l1 2H4.5z"/></svg>
+        <span>RV / Boat</span>
+      </button>
+      <button class="type-tab" data-type="personal">
+        <svg viewBox="0 0 24 24"><path d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z"/></svg>
+        <span>Personal</span>
+      </button>
+      <button class="type-tab" data-type="mortgage-30">
+        <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+        <span>Mortgage</span>
+      </button>
+      <button class="type-tab" data-type="heloc">
+        <svg viewBox="0 0 24 24"><path d="M12 3L4 9v12h16V9l-8-6zm0 2.5L18 10v9H6v-9l6-4.5z"/><path d="M9 13h6v6H9z"/></svg>
+        <span>HELOC</span>
+      </button>
+    </div>
+  </div>
+
   <main>
-    <div class="card">
-      <h2>Configure Your Loan</h2>
+    <div class="calculator-layout">
 
-      <!-- Loan Type -->
-      <div class="field-group">
-        <label for="loanType">Loan Type</label>
-        <select id="loanType">
-          <option value="auto-new">Auto – New Vehicle</option>
-          <option value="auto-used">Auto – Used Vehicle</option>
-          <option value="motorcycle">Motorcycle</option>
-          <option value="rv">Recreational Vehicle (RV/Boat)</option>
-          <option value="personal">Personal / Signature Loan</option>
-          <option value="mortgage-30">Mortgage – 30-Year Fixed</option>
-          <option value="mortgage-15">Mortgage – 15-Year Fixed</option>
-          <option value="heloc">Home Equity Line of Credit (HELOC)</option>
-        </select>
-      </div>
+      <!-- LEFT: INPUTS -->
+      <div class="inputs-panel">
 
-      <!-- Rate display -->
-      <div class="rate-badge-row">
-        <div class="rate-badge">
-          <span class="rate-label">Current Rate (APR)</span>
-          <span class="rate-value" id="rateDisplay">5.49%</span>
-        </div>
-        <div class="rate-badge">
-          <span class="rate-label">Rate Type</span>
-          <span class="rate-value" id="rateTypeDisplay">Fixed</span>
-        </div>
-        <div class="override-row">
-          <label for="customRate">Override Rate?</label>
-          <input type="number" id="customRate" placeholder="e.g. 6.25" step="0.01" min="0" max="30" />
-          <span>%</span>
-        </div>
-      </div>
-
-      <div class="two-col">
-        <!-- Purchase / Loan Amount -->
-        <div class="field-group">
-          <label for="purchasePrice">
-            <span id="purchaseLabel">Vehicle Price</span>
-          </label>
-          <div class="input-prefix">
-            <span>$</span>
-            <input type="number" id="purchasePrice" value="30000" min="0" step="100" />
+        <!-- Rate display -->
+        <div class="rate-hero">
+          <div class="rate-hero-left">
+            <div class="rate-hero-label">Current Fidelis Rate</div>
+            <div class="rate-hero-value"><span id="rateDisplay">5.49</span>% APR</div>
+            <div class="rate-hero-sub" id="rateTypeDisplay">Fixed Rate</div>
+          </div>
+          <div class="rate-override">
+            <label>Use a different rate?</label>
+            <div class="override-input">
+              <input type="number" id="customRate" placeholder="e.g. 6.25" step="0.01" min="0.1" max="30" />
+              <span>%</span>
+            </div>
           </div>
         </div>
 
-        <!-- Down Payment -->
-        <div class="field-group" id="downPaymentGroup">
-          <label for="downPayment">Down Payment</label>
-          <div class="input-prefix">
-            <span>$</span>
-            <input type="number" id="downPayment" value="5000" min="0" step="100" />
+        <!-- Credit score -->
+        <div class="field">
+          <label>Credit Score</label>
+          <div class="credit-buttons">
+            <button class="credit-btn active" data-score="excellent">
+              <span class="credit-tier">Excellent</span>
+              <span class="credit-range">740+</span>
+              <span class="credit-adj">Base rate</span>
+            </button>
+            <button class="credit-btn" data-score="good">
+              <span class="credit-tier">Good</span>
+              <span class="credit-range">670–739</span>
+              <span class="credit-adj">+0.50%</span>
+            </button>
+            <button class="credit-btn" data-score="fair">
+              <span class="credit-tier">Fair</span>
+              <span class="credit-range">580–669</span>
+              <span class="credit-adj">+1.75%</span>
+            </button>
+            <button class="credit-btn" data-score="poor">
+              <span class="credit-tier">Poor</span>
+              <span class="credit-range">&lt;580</span>
+              <span class="credit-adj">+3.50%</span>
+            </button>
           </div>
-          <div class="pct-note" id="downPctNote">16.7% of price</div>
         </div>
 
-        <!-- Loan Term -->
-        <div class="field-group">
-          <label for="loanTerm">Loan Term</label>
-          <select id="loanTerm">
-            <option value="12">12 months (1 yr)</option>
-            <option value="24">24 months (2 yr)</option>
-            <option value="36">36 months (3 yr)</option>
-            <option value="48">48 months (4 yr)</option>
-            <option value="60" selected>60 months (5 yr)</option>
-            <option value="72">72 months (6 yr)</option>
-            <option value="84">84 months (7 yr)</option>
-          </select>
+        <!-- Price -->
+        <div class="field">
+          <label id="purchaseLabel">Vehicle Price</label>
+          <div class="slider-field">
+            <div class="dollar-input">
+              <span>$</span>
+              <input type="number" id="purchasePrice" value="30000" min="1000" max="2000000" step="500" />
+            </div>
+            <input type="range" id="purchaseSlider" min="1000" max="150000" step="500" value="30000" class="slider" />
+            <div class="slider-labels">
+              <span id="sliderMin">$1K</span>
+              <span id="sliderMax">$150K</span>
+            </div>
+          </div>
         </div>
 
-        <!-- Credit Score -->
-        <div class="field-group">
-          <label for="creditScore">Credit Score Range</label>
-          <select id="creditScore">
-            <option value="excellent">Excellent (740+)</option>
-            <option value="good">Good (670–739)</option>
-            <option value="fair">Fair (580–669)</option>
-            <option value="poor">Poor (below 580)</option>
-          </select>
-          <div class="pct-note" id="creditAdjNote">Base rate applies</div>
+        <!-- Down payment -->
+        <div class="field" id="downPaymentGroup">
+          <label>Down Payment <span class="label-badge" id="downPctBadge">16.7%</span></label>
+          <div class="slider-field">
+            <div class="dollar-input">
+              <span>$</span>
+              <input type="number" id="downPayment" value="5000" min="0" step="500" />
+            </div>
+            <input type="range" id="downSlider" min="0" max="30000" step="500" value="5000" class="slider slider-green" />
+            <div class="slider-labels"><span>$0</span><span id="downSliderMax">$30K</span></div>
+          </div>
         </div>
+
+        <!-- Trade-in -->
+        <div class="field" id="tradeInGroup">
+          <label>Trade-In Value</label>
+          <div class="dollar-input">
+            <span>$</span>
+            <input type="number" id="tradeIn" value="0" min="0" step="500" />
+          </div>
+        </div>
+
+        <!-- Loan term -->
+        <div class="field">
+          <label>Loan Term</label>
+          <div class="term-buttons" id="termButtons"></div>
+        </div>
+
+        <!-- Savings tip -->
+        <div class="tip-box" id="tipBox" style="display:none;">
+          <div class="tip-icon">💡</div>
+          <div class="tip-text" id="tipText"></div>
+        </div>
+
       </div>
 
-      <!-- Trade-in (auto/RV only) -->
-      <div class="field-group" id="tradeInGroup">
-        <label for="tradeIn">Trade-In Value (if any)</label>
-        <div class="input-prefix">
-          <span>$</span>
-          <input type="number" id="tradeIn" value="0" min="0" step="100" />
-        </div>
-      </div>
+      <!-- RIGHT: RESULTS -->
+      <div class="results-panel">
 
-      <!-- Calculate button -->
-      <button id="calcBtn" class="calc-btn">Calculate Payment</button>
+        <!-- Monthly payment hero -->
+        <div class="payment-hero">
+          <div class="payment-ring-wrap">
+            <svg class="ring-svg" viewBox="0 0 200 200">
+              <circle class="ring-bg" cx="100" cy="100" r="82" />
+              <circle class="ring-interest" id="ringInterest" cx="100" cy="100" r="82" />
+              <circle class="ring-principal" id="ringPrincipal" cx="100" cy="100" r="82" />
+            </svg>
+            <div class="ring-center">
+              <div class="ring-label">Monthly</div>
+              <div class="ring-amount" id="monthlyPayment">$—</div>
+              <div class="ring-period">per month</div>
+            </div>
+          </div>
+          <div class="payment-legend">
+            <div class="legend-row">
+              <div class="legend-dot blue"></div>
+              <div>
+                <div class="legend-name">Principal</div>
+                <div class="legend-val" id="legendPrincipal">—</div>
+              </div>
+            </div>
+            <div class="legend-row">
+              <div class="legend-dot green"></div>
+              <div>
+                <div class="legend-name">Interest</div>
+                <div class="legend-val" id="legendInterest">—</div>
+              </div>
+            </div>
+            <div class="legend-row">
+              <div class="legend-dot gray"></div>
+              <div>
+                <div class="legend-name">Down + Trade</div>
+                <div class="legend-val" id="legendDown">—</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stats grid -->
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-label">Loan Amount</div>
+            <div class="stat-value" id="loanAmountStat">—</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Total Interest</div>
+            <div class="stat-value accent-green" id="totalInterestStat">—</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Total Cost</div>
+            <div class="stat-value" id="totalCostStat">—</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Payoff Date</div>
+            <div class="stat-value" id="payoffDateStat">—</div>
+          </div>
+        </div>
+
+        <!-- Balance chart -->
+        <div class="chart-card">
+          <div class="chart-header">
+            <h3>Balance Over Time</h3>
+            <div class="chart-legend">
+              <span class="cl-dot blue"></span><span>Balance</span>
+              <span class="cl-dot green"></span><span>Cumul. Interest</span>
+            </div>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="loanChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Amort toggle -->
+        <div class="amort-section">
+          <button class="amort-toggle-btn" id="toggleAmort">
+            <span>Full Amortization Schedule</span>
+            <svg class="chevron" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
+          </button>
+          <div id="amortContent" class="amort-content" style="display:none;">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>#</th><th>Date</th><th>Payment</th><th>Principal</th><th>Interest</th><th>Balance</th>
+                  </tr>
+                </thead>
+                <tbody id="amortBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+      </div>
     </div>
 
-    <!-- Results -->
-    <div class="card results-card" id="resultsSection" style="display:none;">
-      <h2>Your Loan Breakdown</h2>
-
-      <div class="summary-grid">
-        <div class="summary-box highlight">
-          <div class="summary-label">Monthly Payment</div>
-          <div class="summary-value" id="monthlyPayment">—</div>
-        </div>
-        <div class="summary-box">
-          <div class="summary-label">Loan Amount</div>
-          <div class="summary-value" id="loanAmountDisplay">—</div>
-        </div>
-        <div class="summary-box">
-          <div class="summary-label">Total Interest</div>
-          <div class="summary-value" id="totalInterest">—</div>
-        </div>
-        <div class="summary-box">
-          <div class="summary-label">Total Cost</div>
-          <div class="summary-value" id="totalCost">—</div>
-        </div>
-        <div class="summary-box">
-          <div class="summary-label">APR Used</div>
-          <div class="summary-value" id="aprUsed">—</div>
-        </div>
-        <div class="summary-box">
-          <div class="summary-label">Payoff Date</div>
-          <div class="summary-value" id="payoffDate">—</div>
-        </div>
-      </div>
-
-      <!-- Chart -->
-      <div class="chart-section">
-        <h3>Principal vs. Interest Over Time</h3>
-        <canvas id="loanChart" width="700" height="280"></canvas>
-      </div>
-
-      <!-- Pie -->
-      <div class="pie-row">
-        <div class="pie-wrap">
-          <canvas id="pieChart" width="200" height="200"></canvas>
-        </div>
-        <div class="pie-legend" id="pieLegend"></div>
-      </div>
-
-      <!-- Amortization table toggle -->
-      <div class="amort-toggle">
-        <button id="toggleAmort" class="toggle-btn">Show Full Amortization Schedule</button>
-      </div>
-      <div id="amortSection" style="display:none;">
-        <div class="table-wrap">
-          <table id="amortTable">
-            <thead>
-              <tr>
-                <th>#</th>
-                <th>Payment Date</th>
-                <th>Payment</th>
-                <th>Principal</th>
-                <th>Interest</th>
-                <th>Balance</th>
-              </tr>
-            </thead>
-            <tbody id="amortBody"></tbody>
-          </table>
-        </div>
-      </div>
-    </div>
-
-    <!-- Rates reference card -->
-    <div class="card rates-card">
-      <h2>Fidelis Current Rates Reference</h2>
-      <div class="rates-grid">
-        <div class="rates-section">
-          <h3>Vehicle Loans</h3>
-          <table class="ref-table">
-            <thead><tr><th>Type</th><th>APR</th><th>Rate Type</th></tr></thead>
-            <tbody>
-              <tr><td>New Car / Truck</td><td>5.49%</td><td>Fixed</td></tr>
-              <tr><td>Used Car / Truck</td><td>5.49%</td><td>Fixed</td></tr>
-              <tr><td>Motorcycle</td><td>8.00%</td><td>Fixed</td></tr>
-              <tr><td>RV / Boat</td><td>8.00%</td><td>Fixed</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="rates-section">
-          <h3>Credit Cards</h3>
-          <table class="ref-table">
-            <thead><tr><th>Card</th><th>APR</th><th>Rate Type</th></tr></thead>
-            <tbody>
-              <tr><td>VISA Classic</td><td>13.95%</td><td>Fixed</td></tr>
-              <tr><td>VISA Classic "Choice"</td><td>11.95%</td><td>Fixed</td></tr>
-              <tr><td>VISA Gold</td><td>11.95%</td><td>Variable</td></tr>
-              <tr><td>VISA Gold "Choice"</td><td>9.95%</td><td>Variable</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="rates-section">
-          <h3>Personal / Mortgage *</h3>
-          <table class="ref-table">
-            <thead><tr><th>Type</th><th>Est. APR</th><th>Note</th></tr></thead>
-            <tbody>
-              <tr><td>Signature / Personal</td><td>~10–18%</td><td>Credit-based</td></tr>
-              <tr><td>30-Year Fixed Mortgage</td><td>~6.5–7.5%</td><td>Market rate</td></tr>
-              <tr><td>15-Year Fixed Mortgage</td><td>~6.0–7.0%</td><td>Market rate</td></tr>
-              <tr><td>HELOC</td><td>~7.5–9.0%</td><td>Variable/Prime+</td></tr>
-            </tbody>
-          </table>
-          <p class="asterisk">* Mortgage / personal rates not published online. Use the rate override field or call (303) 424-5037.</p>
-        </div>
+    <!-- Rates reference -->
+    <div class="rates-reference">
+      <h3>Fidelis Published Rates <span class="ref-note">· April 2026 · Call (303) 424-5037 to confirm</span></h3>
+      <div class="ref-grid">
+        <div class="ref-item"><span class="ref-type">New / Used Auto</span><span class="ref-rate">5.49% APR</span></div>
+        <div class="ref-item"><span class="ref-type">Motorcycle</span><span class="ref-rate">8.00% APR</span></div>
+        <div class="ref-item"><span class="ref-type">RV / Boat</span><span class="ref-rate">8.00% APR</span></div>
+        <div class="ref-item"><span class="ref-type">VISA Classic</span><span class="ref-rate">13.95% Fixed</span></div>
+        <div class="ref-item"><span class="ref-type">VISA Classic Choice</span><span class="ref-rate">11.95% Fixed</span></div>
+        <div class="ref-item"><span class="ref-type">VISA Gold</span><span class="ref-rate">11.95% Variable</span></div>
+        <div class="ref-item"><span class="ref-type">VISA Gold Choice</span><span class="ref-rate">9.95% Variable</span></div>
+        <div class="ref-item"><span class="ref-type">Personal / Signature</span><span class="ref-rate">Rate varies</span></div>
+        <div class="ref-item"><span class="ref-type">Mortgage</span><span class="ref-rate">Market rate</span></div>
       </div>
     </div>
   </main>
 
   <footer>
-    <p>This calculator is for estimation purposes only. Contact Fidelis Catholic Credit Union at <strong>(303) 424-5037</strong> or visit <strong>fideliscu.org</strong> to confirm current rates and terms before applying.</p>
+    <p>Estimates only — not a loan commitment. Verify current rates and terms at <strong>fideliscu.org</strong> or <strong>(303) 424-5037</strong> before applying.</p>
   </footer>
 
   <script src="calculator.js"></script>
