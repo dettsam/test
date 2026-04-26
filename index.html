@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fidelis Catholic Credit Union – Loan Calculator</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="logo-block">
+        <div class="logo-cross">✝</div>
+        <div>
+          <div class="logo-title">Fidelis Catholic Credit Union</div>
+          <div class="logo-sub">Loan Calculator</div>
+        </div>
+      </div>
+      <p class="rate-notice">Rates as published on fideliscu.org · Updated April 2026</p>
+    </div>
+  </header>
+
+  <main>
+    <div class="card">
+      <h2>Configure Your Loan</h2>
+
+      <!-- Loan Type -->
+      <div class="field-group">
+        <label for="loanType">Loan Type</label>
+        <select id="loanType">
+          <option value="auto-new">Auto – New Vehicle</option>
+          <option value="auto-used">Auto – Used Vehicle</option>
+          <option value="motorcycle">Motorcycle</option>
+          <option value="rv">Recreational Vehicle (RV/Boat)</option>
+          <option value="personal">Personal / Signature Loan</option>
+          <option value="mortgage-30">Mortgage – 30-Year Fixed</option>
+          <option value="mortgage-15">Mortgage – 15-Year Fixed</option>
+          <option value="heloc">Home Equity Line of Credit (HELOC)</option>
+        </select>
+      </div>
+
+      <!-- Rate display -->
+      <div class="rate-badge-row">
+        <div class="rate-badge">
+          <span class="rate-label">Current Rate (APR)</span>
+          <span class="rate-value" id="rateDisplay">5.49%</span>
+        </div>
+        <div class="rate-badge">
+          <span class="rate-label">Rate Type</span>
+          <span class="rate-value" id="rateTypeDisplay">Fixed</span>
+        </div>
+        <div class="override-row">
+          <label for="customRate">Override Rate?</label>
+          <input type="number" id="customRate" placeholder="e.g. 6.25" step="0.01" min="0" max="30" />
+          <span>%</span>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <!-- Purchase / Loan Amount -->
+        <div class="field-group">
+          <label for="purchasePrice">
+            <span id="purchaseLabel">Vehicle Price</span>
+          </label>
+          <div class="input-prefix">
+            <span>$</span>
+            <input type="number" id="purchasePrice" value="30000" min="0" step="100" />
+          </div>
+        </div>
+
+        <!-- Down Payment -->
+        <div class="field-group" id="downPaymentGroup">
+          <label for="downPayment">Down Payment</label>
+          <div class="input-prefix">
+            <span>$</span>
+            <input type="number" id="downPayment" value="5000" min="0" step="100" />
+          </div>
+          <div class="pct-note" id="downPctNote">16.7% of price</div>
+        </div>
+
+        <!-- Loan Term -->
+        <div class="field-group">
+          <label for="loanTerm">Loan Term</label>
+          <select id="loanTerm">
+            <option value="12">12 months (1 yr)</option>
+            <option value="24">24 months (2 yr)</option>
+            <option value="36">36 months (3 yr)</option>
+            <option value="48">48 months (4 yr)</option>
+            <option value="60" selected>60 months (5 yr)</option>
+            <option value="72">72 months (6 yr)</option>
+            <option value="84">84 months (7 yr)</option>
+          </select>
+        </div>
+
+        <!-- Credit Score -->
+        <div class="field-group">
+          <label for="creditScore">Credit Score Range</label>
+          <select id="creditScore">
+            <option value="excellent">Excellent (740+)</option>
+            <option value="good">Good (670–739)</option>
+            <option value="fair">Fair (580–669)</option>
+            <option value="poor">Poor (below 580)</option>
+          </select>
+          <div class="pct-note" id="creditAdjNote">Base rate applies</div>
+        </div>
+      </div>
+
+      <!-- Trade-in (auto/RV only) -->
+      <div class="field-group" id="tradeInGroup">
+        <label for="tradeIn">Trade-In Value (if any)</label>
+        <div class="input-prefix">
+          <span>$</span>
+          <input type="number" id="tradeIn" value="0" min="0" step="100" />
+        </div>
+      </div>
+
+      <!-- Calculate button -->
+      <button id="calcBtn" class="calc-btn">Calculate Payment</button>
+    </div>
+
+    <!-- Results -->
+    <div class="card results-card" id="resultsSection" style="display:none;">
+      <h2>Your Loan Breakdown</h2>
+
+      <div class="summary-grid">
+        <div class="summary-box highlight">
+          <div class="summary-label">Monthly Payment</div>
+          <div class="summary-value" id="monthlyPayment">—</div>
+        </div>
+        <div class="summary-box">
+          <div class="summary-label">Loan Amount</div>
+          <div class="summary-value" id="loanAmountDisplay">—</div>
+        </div>
+        <div class="summary-box">
+          <div class="summary-label">Total Interest</div>
+          <div class="summary-value" id="totalInterest">—</div>
+        </div>
+        <div class="summary-box">
+          <div class="summary-label">Total Cost</div>
+          <div class="summary-value" id="totalCost">—</div>
+        </div>
+        <div class="summary-box">
+          <div class="summary-label">APR Used</div>
+          <div class="summary-value" id="aprUsed">—</div>
+        </div>
+        <div class="summary-box">
+          <div class="summary-label">Payoff Date</div>
+          <div class="summary-value" id="payoffDate">—</div>
+        </div>
+      </div>
+
+      <!-- Chart -->
+      <div class="chart-section">
+        <h3>Principal vs. Interest Over Time</h3>
+        <canvas id="loanChart" width="700" height="280"></canvas>
+      </div>
+
+      <!-- Pie -->
+      <div class="pie-row">
+        <div class="pie-wrap">
+          <canvas id="pieChart" width="200" height="200"></canvas>
+        </div>
+        <div class="pie-legend" id="pieLegend"></div>
+      </div>
+
+      <!-- Amortization table toggle -->
+      <div class="amort-toggle">
+        <button id="toggleAmort" class="toggle-btn">Show Full Amortization Schedule</button>
+      </div>
+      <div id="amortSection" style="display:none;">
+        <div class="table-wrap">
+          <table id="amortTable">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Payment Date</th>
+                <th>Payment</th>
+                <th>Principal</th>
+                <th>Interest</th>
+                <th>Balance</th>
+              </tr>
+            </thead>
+            <tbody id="amortBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Rates reference card -->
+    <div class="card rates-card">
+      <h2>Fidelis Current Rates Reference</h2>
+      <div class="rates-grid">
+        <div class="rates-section">
+          <h3>Vehicle Loans</h3>
+          <table class="ref-table">
+            <thead><tr><th>Type</th><th>APR</th><th>Rate Type</th></tr></thead>
+            <tbody>
+              <tr><td>New Car / Truck</td><td>5.49%</td><td>Fixed</td></tr>
+              <tr><td>Used Car / Truck</td><td>5.49%</td><td>Fixed</td></tr>
+              <tr><td>Motorcycle</td><td>8.00%</td><td>Fixed</td></tr>
+              <tr><td>RV / Boat</td><td>8.00%</td><td>Fixed</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="rates-section">
+          <h3>Credit Cards</h3>
+          <table class="ref-table">
+            <thead><tr><th>Card</th><th>APR</th><th>Rate Type</th></tr></thead>
+            <tbody>
+              <tr><td>VISA Classic</td><td>13.95%</td><td>Fixed</td></tr>
+              <tr><td>VISA Classic "Choice"</td><td>11.95%</td><td>Fixed</td></tr>
+              <tr><td>VISA Gold</td><td>11.95%</td><td>Variable</td></tr>
+              <tr><td>VISA Gold "Choice"</td><td>9.95%</td><td>Variable</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="rates-section">
+          <h3>Personal / Mortgage *</h3>
+          <table class="ref-table">
+            <thead><tr><th>Type</th><th>Est. APR</th><th>Note</th></tr></thead>
+            <tbody>
+              <tr><td>Signature / Personal</td><td>~10–18%</td><td>Credit-based</td></tr>
+              <tr><td>30-Year Fixed Mortgage</td><td>~6.5–7.5%</td><td>Market rate</td></tr>
+              <tr><td>15-Year Fixed Mortgage</td><td>~6.0–7.0%</td><td>Market rate</td></tr>
+              <tr><td>HELOC</td><td>~7.5–9.0%</td><td>Variable/Prime+</td></tr>
+            </tbody>
+          </table>
+          <p class="asterisk">* Mortgage / personal rates not published online. Use the rate override field or call (303) 424-5037.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>This calculator is for estimation purposes only. Contact Fidelis Catholic Credit Union at <strong>(303) 424-5037</strong> or visit <strong>fideliscu.org</strong> to confirm current rates and terms before applying.</p>
+  </footer>
+
+  <script src="calculator.js"></script>
+</body>
+</html>
